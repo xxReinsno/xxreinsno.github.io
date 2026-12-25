@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>WorldPACE: Physically Aligned Post-Training for Reliable World Modeling</title>
-  <meta name="description" content="WorldPACE trains video world models to predict whether a robot makes contact, misses a grasp, or drops an object.">
+  <meta name="description" content="WorldPACE improves physical interaction fidelity and long-horizon consistency in action-conditioned world models.">
   <meta property="og:image" content="https://xxreinsno.github.io/worldpace/teaser.png">
   <meta name="citation_arxiv_id" content="2612.40834">
-  <link rel="stylesheet" href="research.css">
-  <script src="research.js" defer></script>
+  <link rel="stylesheet" href="research.css?v=paper1">
+  <script src="research.js?v=paper1" defer></script>
 </head>
 <body class="worldpace">
 <main>
@@ -32,62 +32,62 @@
 <section class="hero teaser">
   <figure>
     <a href="teaser.png" target="_blank" aria-label="Open full-resolution teaser"><img src="teaser.png" alt="WorldPACE overview of robot interactions, model training and evaluation." fetchpriority="high"></a>
-    <figcaption><b>WorldPACE</b> trains video world models to predict whether a robot makes contact, misses a grasp, or drops an object.</figcaption>
+    <figcaption><b>WorldPACE</b> combines value-guided experience calibration with physically aligned forcing to improve the physical fidelity of long-horizon predictions.</figcaption>
   </figure>
 </section>
 <section class="band" id="method">
-  <h2>How WorldPACE works</h2>
+  <h2>WorldPACE Overview</h2>
   <div class="grid">
-    <article><video muted loop playsinline controls preload="metadata" aria-label="Value-guided experience calibration" poster="vec.jpg" src="vec.mp4"></video>
-      <h3>Value-guided experience calibration</h3>
-      <p>Steer a frozen policy toward lower-value actions and record how the interaction unfolds.</p>
+    <article><video muted loop playsinline controls preload="metadata" aria-label="Value-Guided Experience Calibration (VEC)" poster="vec.jpg" src="vec.mp4"></video>
+      <h3>Value-Guided Experience Calibration (VEC)</h3>
+      <p>A value function guides a frozen policy toward lower-value actions. Executing these actions provides supervision for successful, partial, and failed interactions.</p>
     </article>
-    <article><video muted loop playsinline controls preload="metadata" aria-label="Physically aligned forcing" poster="paf.jpg" src="paf.mp4"></video>
-      <h3>Physically aligned forcing</h3>
-      <p>Predict from generated history while matching spatial and temporal features of recorded frames.</p>
+    <article><video muted loop playsinline controls preload="metadata" aria-label="Physically Aligned Forcing (PAF)" poster="paf.jpg" src="paf.mp4"></video>
+      <h3>Physically Aligned Forcing (PAF)</h3>
+      <p>PAF combines self-conditioned causal prediction with motion-grounded feature alignment. The world model predicts from its own generated history under supervision from recorded observations.</p>
     </article>
   </div>
 </section>
 <section id="comparisons">
-  <h2>What happens after contact?</h2>
-  <div class="switch" aria-label="Video comparison"><button aria-pressed="true">Action outcomes</button><button aria-pressed="false">Grasp failures</button><button aria-pressed="false">Guided exploration</button><button aria-pressed="false">Prediction drift</button><button aria-pressed="false">Self-forcing</button></div>
+  <h2>Physical Interaction Fidelity</h2>
+  <div class="switch" aria-label="Video comparison"><button aria-pressed="true">Interaction Outcomes</button><button aria-pressed="false">Grasp Failures</button><button aria-pressed="false">Value-Guided Interaction Steering</button><button aria-pressed="false">Prediction Drift</button><button aria-pressed="false">Self-Conditioned Causal Prediction</button></div>
   <figure class="player"><video muted loop playsinline controls preload="metadata" aria-label="Physical outcomes from the paper video" poster="execution.jpg" src="execution.mp4"></video>
-    <figcaption>Watch the phone. The base model leaves it on the table as the gripper lifts.</figcaption>
+    <figcaption>WorldPACE predicts the observed phone lift. The base model predicts that the phone remains on the table.</figcaption>
   </figure>
 </section>
 <section class="band">
-  <h2>What does the model learn?</h2>
+  <h2>Motion-Grounded Feature Alignment</h2>
   <div class="grid">
-    <article><video muted loop playsinline controls preload="metadata" aria-label="Spatial features from the final video" poster="spatial.jpg" src="spatial.mp4"></video><h3>Spatial alignment</h3><p>Compare the gripper and object boundaries across the three views.</p></article>
-    <article><video muted loop playsinline controls preload="metadata" aria-label="Temporal features from the final video" poster="motion.jpg" src="motion.mp4"></video><h3>Temporal alignment</h3><p>Frame-to-frame feature changes show where the model predicts movement.</p></article>
+    <article><video muted loop playsinline controls preload="metadata" aria-label="Spatial features from the final video" poster="spatial.jpg" src="spatial.mp4"></video><h3>Spatial Feature Alignment</h3><p>DINO patch features reveal the correspondence between predicted and recorded gripper and object boundaries.</p></article>
+    <article><video muted loop playsinline controls preload="metadata" aria-label="Temporal features from the final video" poster="motion.jpg" src="motion.mp4"></video><h3>Temporal Feature Alignment</h3><p>Differences between consecutive frame features capture local motion during manipulation.</p></article>
   </div>
 </section>
 <section id="results">
-  <h2>WorldArena 2.0</h2>
-  <div class="switch" aria-label="Evaluation split"><button aria-pressed="true">All trajectories</button><button aria-pressed="false">Out of distribution</button></div>
+  <h2>World-Model Prediction Fidelity</h2>
+  <div class="switch" aria-label="Evaluation split"><button aria-pressed="true">All Trajectories (ALL)</button><button aria-pressed="false">Out-of-Distribution (OOD)</button></div>
   <figure class="player" id="demo-radar">
     <video muted loop playsinline controls preload="metadata" poster="worldarena-radar.png" src="worldarena-radar.mp4" aria-label="Radar animation from the final WorldPACE demo"></video>
-    <figcaption>Cosmos 3 · All trajectories · WorldPACE = 100% on each axis</figcaption>
+    <figcaption>WorldArena 2.0 · Cosmos 3 · All trajectories · WorldPACE = 100% on each axis</figcaption>
   </figure>
   <div class="result-grid" id="ood-radar" hidden>
     <div class="summary">
-      <h3>Cosmos 3 prediction fidelity</h3>
+      <h3>Overall Score (OOD)</h3>
       <div class="bars"></div>
-      <p>On OOD trajectories, interaction quality rises from 24.0 to 52.8.</p>
+      <p>On the OOD split, WorldPACE improves the interaction quality score of Cosmos 3 from 24.0 to 52.8.</p>
     </div>
     <figure><canvas aria-label="WorldArena OOD radar chart with WorldPACE as the reference" role="img"></canvas>
-      <figcaption>OOD trajectories · WorldPACE = 100% on each axis</figcaption>
+      <figcaption>WorldArena 2.0 · Cosmos 3 · OOD trajectories · WorldPACE = 100% on each axis</figcaption>
     </figure>
   </div>
 </section>
 <section class="band">
-  <h2>From simulation to the real robot</h2>
+  <h2>Model-Based Policy Learning</h2>
   <figure class="player"><video muted loop playsinline controls preload="metadata" aria-label="Stacking, picking apples and Hanoi" poster="robot-tasks.jpg" src="robot-tasks.mp4"></video>
-    <figcaption>Real-robot success rates after policy training with the base model → WorldPACE.</figcaption>
+    <figcaption>Real-robot success rates for policies trained with the base world model (left) and WorldPACE (right).</figcaption>
   </figure>
   <div class="stats">
     <div>Stacking<strong>80% → <b>90%</b></strong></div>
-    <div>Picking apples<strong>50% → <b>75%</b></strong></div>
+    <div>Picking Apples<strong>50% → <b>75%</b></strong></div>
     <div>Hanoi<strong>25% → <b>45%</b></strong></div>
   </div>
 </section>

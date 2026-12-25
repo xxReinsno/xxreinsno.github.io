@@ -142,11 +142,11 @@ selectGroup('#results .switch', index => {
   }
 });
 const comparisons=[
-  ['execution','The robot lifts the phone. The base model leaves it on the table.'],
-  ['outcomes','A small change in the grasp leads to a dropped block.'],
-  ['calibration','Compare guided and unguided actions on two manipulation tasks.'],
-  ['drift','Prediction errors accumulate as the rollout continues.'],
-  ['history','The model learns to predict the next frames from its own generated context.']
+  ['execution','WorldPACE predicts the observed phone lift. The base model predicts that the phone remains on the table.'],
+  ['outcomes','The recorded executions show a successful stack and a failed grasp in which the block falls.'],
+  ['calibration','Unguided and value-guided executions illustrate how action selection affects physical outcomes in two manipulation tasks.'],
+  ['drift','Autoregressive prediction errors accumulate over the rollout and distort the predicted gripper geometry.'],
+  ['history','Self-conditioned causal prediction uses generated frames as part of the visual history and recorded future frames as supervision.']
 ];
 selectGroup('#comparisons .switch', i => {
   const [name,caption]=comparisons[i];
