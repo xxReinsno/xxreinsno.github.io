@@ -1,124 +1,128 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Selected robotics and artificial intelligence projects by Xue Yuquan.">
-    <meta name="author" content="Xue Yuquan">
-    <meta name="theme-color" content="#0b1018">
-    <meta property="og:title" content="Projects | Xue Yuquan">
-    <meta property="og:description" content="Selected robotics and artificial intelligence projects by Xue Yuquan.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://xxreinsno.github.io/projects.html">
-    <title>Projects | Xue Yuquan</title>
+  <title>Projects | Xue Yuquan</title>
 
-    <link rel="icon" href="static/assets/favicon.ico" sizes="any">
-    <link rel="stylesheet" href="static/css/main.css">
-    <script>document.documentElement.classList.add('js');</script>
-    <script src="static/js/scripts.js" defer></script>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xue Yuquan, Ph.D. student at Nanyang Technological University working on world models and robot learning.">
+  <meta name="keywords" content="robot learning, world models, reinforcement learning, robotics, Yuquan Xue">
+
+  <meta property="og:image" content="https://xxreinsno.github.io/static/assets/img/profile.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Xue Yuquan">
+  <meta property="og:description" content="Robot learning and world models at Nanyang Technological University.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="static/assets/favicon.ico" type="image/x-icon">
+
+  <!-- Apply the saved theme before first paint to avoid a light/dark flash -->
+  <script>
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/luka/fontawesome/css/fontawesome.min.css">
+  <link rel="stylesheet" href="static/luka/fontawesome/css/solid.min.css">
+  <link rel="stylesheet" href="static/luka/css/theme-luka.css">
 </head>
-<body class="projects-page">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-
-    <header class="site-header" id="site-header">
-        <nav class="site-nav container" aria-label="Primary navigation">
-            <a class="site-brand" href="index.html#home" aria-label="Xue Yuquan, home">
-                <span class="brand-mark" aria-hidden="true">XY</span>
-                <span>Xue Yuquan</span>
-            </a>
-
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="nav-toggle-lines" aria-hidden="true"></span>
-            </button>
-
-            <ul class="nav-links" id="nav-links">
-                <li><a href="index.html#home">Home</a></li>
-                <li><a href="index.html#profile">Profile</a></li>
-                <li><a href="index.html#news">News</a></li>
-                <li><a href="index.html#publications">Publications</a></li>
-                <li><a href="index.html#awards">Awards</a></li>
-                <li><a class="nav-cta" href="projects.html" aria-current="page">Projects</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main id="main-content">
-        <section class="projects-hero" aria-labelledby="projects-title">
-            <div class="container projects-heading">
-                <h1 id="projects-title">Projects</h1>
-                <p>Selected research and engineering projects in robotics, world models, and artificial intelligence.</p>
-            </div>
-        </section>
-
-        <section class="projects-section" aria-label="Project gallery">
-            <div class="container projects-list">
-                <article class="project-card">
-                    <a class="project-media" href="worldpace/index.html" aria-label="Open the WorldPACE project page">
-                        <img src="worldpace/teaser.png" width="2520" height="1039" alt="WorldPACE physical interaction, training method and results" fetchpriority="high">
-                    </a>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span>Robot Learning</span>
-                            <span>2026</span>
-                        </div>
-                        <h2>WorldPACE</h2>
-                        <p class="project-subtitle">Physically Aligned Post-Training for Reliable World Modeling</p>
-                        <p>
-                            WorldPACE uses value-guided exploration and physically aligned forcing to improve how video world models predict the outcomes of robot actions.
-                        </p>
-                        <ul class="project-tags" aria-label="WorldPACE topics">
-                            <li>Robot Learning</li>
-                            <li>World Models</li>
-                            <li>Physical Interaction</li>
-                        </ul>
-                        <a class="project-link" href="worldpace/index.html">
-                            View project
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                        </a>
-                        &nbsp; <a class="project-link" href="https://arxiv.org/abs/2612.40834">arXiv ↗</a>
-                        &nbsp; <a class="project-link" href="https://github.com/xxReinsno/WorldPACE">GitHub ↗</a>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <a class="project-media" href="https://xxreinsno.github.io/worldsample/" aria-label="Open the WorldSample project page">
-                        <img src="static/assets/img/worldsample-project.webp" width="1200" height="410" alt="WorldSample real-robot reinforcement learning framework overview" fetchpriority="high">
-                    </a>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span>Robot Learning</span>
-                            <span>2026</span>
-                        </div>
-                        <h2>WorldSample</h2>
-                        <p class="project-subtitle">Closed-loop Real-robot RL with World Modelling</p>
-                        <p>
-                            A physically grounded world-model augmentation framework for online real-robot reinforcement learning.
-                            It turns scarce physical rollouts into useful synthetic experience while keeping real interaction at the center of learning.
-                        </p>
-                        <ul class="project-tags" aria-label="WorldSample topics">
-                            <li>Real-robot RL</li>
-                            <li>World Models</li>
-                            <li>Data Augmentation</li>
-                        </ul>
-                        <a class="project-link" href="https://xxreinsno.github.io/worldsample/">
-                            View project
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                        </a>
-                    </div>
-                </article>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container footer-layout">
-            <p>&copy; Xue Yuquan 2024—2026. All Rights Reserved.</p>
-            <div class="footer-links">
-                <a href="https://github.com/xxReinsno">GitHub</a>
-                <a href="https://github.com/xxReinsno/xxreinsno.github.io/blob/main/LICENSE">License</a>
-            </div>
+<body class="theme-luka" id="home">
+  <nav class="top-nav" aria-label="Main navigation">
+    <div class="nav-container">
+      <div class="nav-left"><a href="index.html#home"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 12 10-8 10 8-10 8Z M4 12h20 M14 4v16"/><g fill="currentColor"><circle cx="4" cy="12" r="2.3"/><circle cx="14" cy="4" r="2.3"/><circle cx="24" cy="12" r="2.3"/><circle cx="14" cy="20" r="2.3"/></g></svg>Home</a></div>
+      <div class="nav-right">
+        <a class="nav-link" href="index.html#news">News</a>
+        <a class="nav-link" href="index.html#publications">Papers</a>
+        <a class="nav-link" aria-current="page" href="projects.html">Projects</a>
+        <button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle theme"><i class="fa-moon" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </nav>
+  <div class="wrapper">
+    <header class="sidebar">
+      <div class="profile-card">
+        <span class="image avatar"><img src="static/assets/img/profile.webp" alt="Xue Yuquan" width="200" height="200"></span>
+        <h1 class="site-name">Xue Yuquan</h1>
+        <p class="site-tagline"><span>Ph.D. Student · PINELab</span><span>Nanyang Technological University</span></p>
+        <div class="social-icons">
+          <a href="mailto:yuquanxue9@gmail.com" title="Email" aria-label="Email"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 5h18v14H3V5Zm9 7 7-5H5l7 5Zm0 2.5L5 9.7V17h14V9.7l-7 4.8Z"></path></svg></a>
+          <a href="https://github.com/xxReinsno" title="GitHub" aria-label="GitHub"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 .7a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.8 5.4-5.5 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .7Z"></path></svg></a>
+          <a href="https://www.linkedin.com/in/yuquan-xue-56466a377" title="LinkedIn" aria-label="LinkedIn"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5.3 7.8H1.6V22h3.7V7.8ZM3.4 2A2.2 2.2 0 1 0 3.4 6.4 2.2 2.2 0 0 0 3.4 2ZM22.4 13.8c0-4.3-2.3-6.3-5.4-6.3a4.6 4.6 0 0 0-4.2 2.3v-2H9.2V22h3.7v-7c0-1.8.3-3.6 2.6-3.6 2.2 0 2.3 2.1 2.3 3.7V22h3.7l.9-8.2Z"></path></svg></a>
+          <a href="https://arxiv.org/search/?searchtype=author&amp;query=Xue%2C+Y" title="arXiv" aria-label="arXiv"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5.5 3.2h8.8L19 7.9v12.9H5.5V3.2Zm8.1 1.6v3.8h3.8l-3.8-3.8ZM8 12h8v-1.5H8V12Zm0 3h8v-1.5H8V15Zm0 3h5.5v-1.5H8V18Z"></path></svg></a>
         </div>
+      </div>
+      <nav class="side-nav" aria-label="Projects">
+        <a href="#worldpace">WorldPACE</a>
+        <a href="#worldsample">WorldSample</a>
+      </nav>
+    </header>
+    <main class="content">
+      <h1 class="section-title">Projects</h1>
+      <div class="section-body project-grid">
+        <article class="project-card" id="worldpace">
+          <a href="worldpace/index.html" aria-label="View WorldPACE"><img class="project-preview" src="worldpace/teaser.png" alt="WorldPACE physical interaction, training method and results"></a>
+          <h2>WorldPACE</h2>
+          <p class="project-desc">WorldPACE uses value-guided exploration and physically aligned forcing to improve how video world models predict the outcomes of robot actions.</p>
+          <div class="project-resources"><a href="worldpace/index.html">View project ↗</a><a href="https://arxiv.org/abs/2612.40834">arXiv</a><a href="https://github.com/xxReinsno/WorldPACE">GitHub</a></div>
+        </article>
+        <article class="project-card" id="worldsample">
+          <a href="https://xxreinsno.github.io/worldsample/" aria-label="View WorldSample"><img class="project-preview" src="static/assets/img/worldsample-project.webp" alt="WorldSample real-robot reinforcement learning framework overview"></a>
+          <h2>WorldSample</h2>
+          <p class="project-desc">A physically grounded world-model augmentation framework for online real-robot reinforcement learning. It turns scarce physical rollouts into useful synthetic experience while keeping real interaction at the center of learning.</p>
+          <div class="project-resources"><a href="https://xxreinsno.github.io/worldsample/">View project ↗</a><a href="https://arxiv.org/abs/2607.02431">arXiv</a></div>
+        </article>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <p>
+        &copy; 2026 Xue Yuquan. All rights reserved.
+        <br>
+        <span class="template-credit"><a href="https://github.com/wzsyyh/luka-homepage-template">Luka Homepage Template</a> by <a href="https://wzsyyh.github.io/">Yuheng Yang</a></span>
+      </p>
     </footer>
+  </div>
+
+  <script src="static/luka/js/theme.js"></script>
+  <script>
+    (function() {
+      if (location.hash === "#projects") { location.replace("projects.html"); return; }
+      // Sidebar nav: highlight the section currently being read
+      const navLinks = Array.from(document.querySelectorAll('.side-nav a'));
+      const navTargets = navLinks.map((a) => document.querySelector(a.getAttribute('href')));
+      let ticking = false;
+
+      function updateActiveNav() {
+        ticking = false;
+        let current = 0;
+        navTargets.forEach((el, i) => {
+          if (el && el.getBoundingClientRect().top <= 140) current = i;
+        });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          current = navTargets.length - 1;
+        }
+        navLinks.forEach((a, i) => a.classList.toggle('active', i === current));
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateActiveNav);
+        }
+      }, { passive: true });
+      updateActiveNav();
+    })();
+  </script>
 </body>
 </html>

@@ -34,6 +34,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="static/luka/fontawesome/css/fontawesome.min.css">
+  <link rel="stylesheet" href="static/luka/fontawesome/css/solid.min.css">
   <link rel="stylesheet" href="static/luka/css/theme-luka.css">
 </head>
 <body class="theme-luka" id="home">
@@ -64,8 +66,8 @@
       <nav class="side-nav" aria-label="Sections">
         <a href="#about">About</a>
         <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
         <a href="#news">News</a>
-        <a href="#projects">Projects</a>
         <a href="#publications">Publications</a>
         <a href="#awards">Awards</a>
       </nav>
@@ -86,12 +88,25 @@
         <div class="section-body">
           <div class="exp-list">
             <div class="experience-item">
-              <span class="institution-logo summary-icon" aria-hidden="true">NTU</span>
+              <a class="institution-logo org-mark NTU" href="https://www.ntu.edu.sg/" aria-label="NTU website"><img src="static/assets/img/ntu-lockup.png" alt=""></a>
               <div class="experience-content"><p class="exp-title">Nanyang Technological University</p><p class="exp-detail">Ph.D., School of Electrical and Electronic Engineering</p><p class="exp-period">2025 – Present</p></div>
             </div>
             <div class="experience-item">
-              <span class="institution-logo summary-icon" aria-hidden="true">THU</span>
+              <a class="institution-logo org-mark THU" href="https://www.tsinghua.edu.cn/en/" aria-label="THU website"><img src="static/assets/img/tsinghua-lockup.png" alt=""></a>
               <div class="experience-content"><p class="exp-title">Tsinghua University</p><p class="exp-detail">B.Eng., Elite Program of Mechanical Engineering</p><p class="exp-period">2021 – 2025</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section" id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="section-body">
+          <div class="experience-item">
+            <a class="institution-logo org-mark Zhipu" href="https://www.zhipuai.cn/" aria-label="Zhipu website"><img src="static/assets/img/zhipu.png" alt=""></a>
+            <div class="experience-content">
+              <p class="exp-title">Zhipu AI</p>
+              <p class="exp-detail">Research Intern</p>
+              <p class="exp-period">Jun 2024 – Oct 2024</p>
             </div>
           </div>
         </div>
@@ -109,59 +124,40 @@
 </li>
 </ul>
       </div>
-      <div class="section" id="projects">
-        <h2 class="section-title">Projects</h2>
-        <div class="section-body project-grid">
-          <article class="project-card">
-            <a href="worldpace/index.html" aria-label="WorldPACE project"><img class="project-preview" src="worldpace/teaser.png" alt="WorldPACE interaction examples and training method"></a>
-            <div class="project-head"><a class="project-title" href="worldpace/index.html">WorldPACE ↗</a></div>
-            <p class="project-desc">Predicting how robot actions change the physical scene over long rollouts.</p>
-          </article>
-          <article class="project-card">
-            <a href="https://xxreinsno.github.io/worldsample/" aria-label="WorldSample project"><img class="project-preview" src="static/assets/img/worldsample-project.webp" alt="WorldSample real and generated robot rollouts"></a>
-            <div class="project-head"><a class="project-title" href="https://xxreinsno.github.io/worldsample/">WorldSample ↗</a></div>
-            <p class="project-desc">Learning a real-robot policy from recorded interactions and world-model rollouts.</p>
-          </article>
-        </div>
-      </div>
       <div class="section" id="publications">
         <h2 class="section-title">Publications</h2>
-        <div class="publications">
+        <div class="section-body">
+          <div class="publications">
           <ol class="bibliography">
-            <li>
-              <a aria-label="Open WorldPACE on arXiv" class="publication-cover" href="https://arxiv.org/abs/2612.40834">
-<img alt="WorldPACE interaction examples and training method" loading="lazy" src="worldpace/teaser.png"/>
-</a>
-              <div class="pub-content">
-                <div class="title">WorldPACE: Physically Aligned Post-Training for Reliable World Modeling</div>
-                <div class="topics">World Model · Robot Learning · Physical Alignment</div>
-                <div class="author"><strong>Yuquan Xue</strong>, Chuanrui Zhang, Zhiliang Zhu, Zhirui Fang, Jinwei Liu, Baorui Ma, Ziwei Wang</div>
-                <div class="links"><a href="https://arxiv.org/abs/2612.40834">arXiv</a> <a href="worldpace/index.html">Project</a> <a href="https://github.com/xxReinsno/WorldPACE">GitHub</a></div>
-              </div>
-            </li>
-            <li>
-              <a aria-label="Open WorldSample on arXiv" class="publication-cover" href="https://arxiv.org/abs/2607.02431">
-<img alt="WorldSample real and generated robot rollouts" loading="lazy" src="static/assets/img/worldsample-project.webp"/>
-</a>
-              <div class="pub-content">
-                <div class="title">WorldSample: Closed-loop Real-robot RL with World Modelling</div>
-                <div class="topics">Real-world RL · World Model · Policy Learning</div>
-                <div class="author"><strong>Yuquan Xue</strong>, Le Xu, Zeyi Liu, Zhenyu Wu, Zhengyi Gu, Xinyang Song, Bofang Jia, Ziwei Wang†</div>
-                <div class="links"><a href="https://arxiv.org/abs/2607.02431">arXiv</a> <a href="https://xxreinsno.github.io/worldsample/">Project</a></div>
-              </div>
-            </li>
-            <li>
-              <a aria-label="Open RESample on arXiv" class="publication-cover" href="https://arxiv.org/abs/2510.17640">
-<img alt="RESample exploratory sampling and policy refinement" loading="lazy" src="static/assets/img/resample-pipeline.png"/>
-</a>
-              <div class="pub-content">
-                <div class="title">RESample: A Robust Data Augmentation Framework via Exploratory Sampling for Robotic Manipulation</div>
-                <div class="topics">VLA Post-Training · Data Augmentation · Robot Manipulation</div>
-                <div class="author"><strong>Yuquan Xue</strong>, Guanxing Lu, Zhenyu Wu, Chuanrui Zhang, Bofang Jia, Zhengyi Gu, Yansong Tang, Ziwei Wang*</div>
-                <div class="links"><a href="https://arxiv.org/abs/2510.17640">arXiv</a></div>
-              </div>
-            </li>
-          </ol>
+<li>
+
+<div class="pub-content">
+<div class="title">WorldPACE: Physically Aligned Post-Training for Reliable World Modeling</div>
+
+<div class="author"><strong>Yuquan Xue</strong>, Chuanrui Zhang, Zhiliang Zhu, Zhirui Fang, Jinwei Liu, Baorui Ma, Ziwei Wang</div>
+<div class="links"><span class="venue-badge">arXiv 2026</span> <a href="https://arxiv.org/abs/2612.40834"><i aria-hidden="true" class="fa-solid fa-file-lines"></i>Paper</a> <a href="worldpace/index.html"><i aria-hidden="true" class="fa-solid fa-globe"></i>Project</a> <a href="https://github.com/xxReinsno/WorldPACE"><i aria-hidden="true" class="fa-solid fa-code"></i>Code</a></div>
+</div>
+</li>
+<li>
+
+<div class="pub-content">
+<div class="title">WorldSample: Closed-loop Real-robot RL with World Modelling</div>
+
+<div class="author"><strong>Yuquan Xue</strong>, Le Xu, Zeyi Liu, Zhenyu Wu, Zhengyi Gu, Xinyang Song, Bofang Jia, Ziwei Wang†</div>
+<div class="links"><span class="venue-badge">arXiv 2026</span> <a href="https://arxiv.org/abs/2607.02431"><i aria-hidden="true" class="fa-solid fa-file-lines"></i>Paper</a> <a href="https://xxreinsno.github.io/worldsample/"><i aria-hidden="true" class="fa-solid fa-globe"></i>Project</a></div>
+</div>
+</li>
+<li>
+
+<div class="pub-content">
+<div class="title">RESample: A Robust Data Augmentation Framework via Exploratory Sampling for Robotic Manipulation</div>
+
+<div class="author"><strong>Yuquan Xue</strong>, Guanxing Lu, Zhenyu Wu, Chuanrui Zhang, Bofang Jia, Zhengyi Gu, Yansong Tang, Ziwei Wang*</div>
+<div class="links"><span class="venue-badge">arXiv 2025</span> <a href="https://arxiv.org/abs/2510.17640"><i aria-hidden="true" class="fa-solid fa-file-lines"></i>Paper</a></div>
+</div>
+</li>
+</ol>
+          </div>
         </div>
       </div>
       <div class="section" id="awards">
@@ -190,6 +186,7 @@
   <script src="static/luka/js/theme.js"></script>
   <script>
     (function() {
+      if (location.hash === "#projects") { location.replace("projects.html"); return; }
       // Intersection Observer for fade-in animations
       const sections = document.querySelectorAll('.section');
       if ('IntersectionObserver' in window) {

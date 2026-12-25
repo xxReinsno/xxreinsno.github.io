@@ -577,7 +577,7 @@ body.theme-luka .exp-period {
 /* --- Projects --- */
 body.theme-luka .project-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 
@@ -935,16 +935,20 @@ body.theme-luka .template-credit {
 .exp-list .experience-item + .experience-item {margin-top:22px}
 .research-news {list-style:none;padding:0;margin:0}
 .research-news li {display:grid;grid-template-columns:62px 1fr;gap:12px;padding:6px 0}
-.research-news time,.topics {font:500 13px/1.65 var(--luka-font-sans);color:var(--luka-accent-text)}
+.research-news time {font:500 13px/1.65 var(--luka-font-sans);color:var(--luka-accent-text)}
 .research-news time {padding-top:3px;font-variant-numeric:tabular-nums}
-.project-preview {aspect-ratio:2.42;object-fit:contain;background:white;border-radius:6px;margin-bottom:12px;width:100%;display:block}
-.bibliography>li {display:grid;grid-template-columns:31% 1fr;align-items:center;gap:20px}
-.bibliography img {display:block;background:white;border-radius:6px;width:100%}
-.topics {margin:6px 0}
-.summary-icon {display:grid;place-items:center;color:var(--luka-accent-text);background:var(--luka-accent-soft);border-radius:10px;font-size:13px;font-weight:700}
+body.theme-luka .project-grid {grid-template-columns:minmax(0,1fr);gap:24px}
+.project-preview {display:block;width:100%;height:auto;background:#fff;border-radius:7px}
+.project-card {scroll-margin-top:80px}
+.project-card h2 {margin:16px 0 6px;font-size:22px}
+.project-resources {display:flex;flex-wrap:wrap;gap:20px;font-size:14px;font-weight:600;margin-top:12px}
+.org-mark {display:block;overflow:hidden;position:relative;border-radius:8px}
+body.theme-luka .org-mark img {position:absolute;max-width:none;height:100%;width:auto;left:0;top:0}
+.org-mark.NTU img {left:11%!important}
+.org-mark.THU {background:#67318c;border-radius:50%}
+body.theme-luka .org-mark.THU img {height:110%;top:-5%;left:6%}
+.org-mark.Zhipu {background:#090909}
 .award-icon {color:var(--luka-accent-text);font:600 13px/1.6 var(--luka-font-sans);min-width:39px}
 @media(max-width:600px){
- .bibliography>li{grid-template-columns:1fr;gap:12px}
- .bibliography img{max-width:360px}
  .research-news li{grid-template-columns:45px 1fr;gap:6px}
 }
