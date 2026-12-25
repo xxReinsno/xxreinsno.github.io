@@ -50,7 +50,7 @@ output {color:var(--pink);font-weight:bold;font-variant-numeric:tabular-nums}
 input {width:100%;margin:10px 0 2px}
 .scale {font-size:13px;color:var(--muted)}
 .ref {color:var(--violet)}
-.method-row:first-of-type {--guided:#ff6176}
+.method-row:first-of-type {--guided:#ed9bfa}
 .method-row:first-of-type :is(h3, b, output) {color:var(--guided)}
 #guidance {accent-color:var(--guided)}
 .switch {margin-bottom:24px}
@@ -123,4 +123,17 @@ footer {border-top:1px solid var(--line);padding:24px 0 38px;text-align:center;c
 pre {text-align:left;padding:22px 24px;background:#151c21;border:1px solid var(--line);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#e6d9f6}
 @media(max-width:600px){
   pre {padding:14px;font-size:12px}
+}
+
+#policy-evaluation p a {white-space:nowrap}
+#policy-evaluation .metric-note {max-width:740px;margin:20px auto 0;font-size:15px}
+#policy-evaluation .metric-note strong {display:inline;font:inherit;color:var(--ink)}
+#policy-evaluation td:nth-child(4) {font-weight:700;color:var(--pink)}
+#policy-evaluation td:last-child {color:var(--violet)}
+@media(max-width:600px){
+  #policy-evaluation table {table-layout:fixed}
+  #policy-evaluation th,#policy-evaluation td {font-size:12px;line-height:1.4;overflow-wrap:anywhere;padding:12px 3px}
+  #policy-evaluation th:first-child {width:21%}
+  #policy-evaluation th:nth-child(3) {width:12%}
+  #policy-evaluation th:nth-child(4) {width:24%}
 }

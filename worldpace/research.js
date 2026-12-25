@@ -138,6 +138,7 @@ new ResizeObserver(drawRadar).observe(canvas);
 const weights = [0, -0.1, -0.2, -0.4, -0.8];
 const slider = document.querySelector('#guidance');
 const ctx = document.querySelector('#flow').getContext('2d');
+const guidedColor = getComputedStyle(slider).getPropertyValue('--guided').trim();
 ctx.scale(2, 2);
 function drawFlow(time) {
   const strength = -weights[slider.value];
@@ -149,7 +150,7 @@ function drawFlow(time) {
   ctx.fillText('Lower Q', 400, 217);
   for (let i = 0; i < 56; i++) {
     const guided = i % 2 === 0;
-    const color = guided ? '#ff6176' : '#ad99ff';
+    const color = guided ? guidedColor : '#ad99ff';
     const start = 110 + 65 * Math.sin(i * 41);
     const end = 53 + 14 * Math.cos(i * 47) + (guided ? strength * 157 : 0);
     function y(t) {

@@ -7,8 +7,8 @@
   <meta name="description" content="WorldPACE improves physical interaction fidelity and long-horizon consistency in action-conditioned world models.">
   <meta property="og:image" content="https://xxreinsno.github.io/worldpace/teaser.png">
   <meta name="citation_arxiv_id" content="2612.40834">
-  <link rel="stylesheet" href="research.css?v=fidelity7">
-  <script src="research.js?v=fidelity7" defer></script>
+  <link rel="stylesheet" href="research.css?v=orchid8">
+  <script src="research.js?v=orchid8" defer></script>
 </head>
 <body class="worldpace">
 <main>
@@ -129,6 +129,29 @@
       </tbody>
     </table>
   </div>
+</section>
+<section id="policy-evaluation">
+  <h2>World Models for Policy Evaluation</h2>
+  <p>Predicted success rates on Adjust Bottle compared with simulator ground truth. <a href="https://arxiv.org/pdf/2612.40834#page=8">Table 3 ↗</a></p>
+  <div class="table-wrap">
+    <table aria-label="Predicted and observed policy success rates on Adjust Bottle">
+      <thead>
+        <tr>
+          <th scope="col">Policy</th>
+          <th scope="col">Simulator (GT)</th>
+          <th scope="col">Base</th>
+          <th scope="col">WorldPACE</th>
+          <th scope="col">Relative accuracy gain ↑</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">π<sub>0</sub></th><td>18%</td><td>51%</td><td>24%</td><td>+66.7%</td></tr>
+        <tr><th scope="row">π<sub>0.5</sub></th><td>48%</td><td>96%</td><td>52%</td><td>+91.7%</td></tr>
+        <tr><th scope="row">Diffusion Policy</th><td>13%</td><td>5%</td><td>12%</td><td>+92.3%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="metric-note">Mean absolute error across policies falls from <strong>29.7</strong> to <b>3.7 percentage points</b>. Relative gain measures the reduction in absolute error compared with Base.</p>
 </section>
 <section id="citation">
   <div class="citation-head">
