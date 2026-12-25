@@ -488,11 +488,39 @@ h3 {
     padding: clamp(26px, 4vw, 42px);
 }
 
-.profile-summary {
-    max-width: 72ch;
-    margin-bottom: 30px;
-    color: var(--muted);
-    font-size: 1.06rem;
+.news-section {
+    padding-top: 0;
+    padding-bottom: clamp(48px, 6vw, 80px);
+}
+
+.news-section .section-heading {
+    margin-bottom: 20px;
+}
+
+.news-list {
+    max-width: 900px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.news-list li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    align-items: baseline;
+    border-top: 1px solid var(--border);
+    padding: 15px 0;
+    color: #d7e0eb;
+}
+
+.news-list time {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-strong);
+}
+
+.news-list strong {
+    color: var(--text);
 }
 
 .list-block,
@@ -513,7 +541,6 @@ h3 {
 }
 
 .publication-item {
-    padding: clamp(25px, 4vw, 36px);
     transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease;
 }
 
@@ -558,13 +585,54 @@ h3 {
     background: linear-gradient(180deg, rgba(17, 25, 38, 0.7), rgba(10, 16, 24, 0.28));
 }
 
-.publication-meta {
-    margin-bottom: 8px;
+.publication-item {
+    display: grid;
+    grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(20px, 3vw, 36px);
+    padding: clamp(20px, 2.6vw, 30px);
+}
+
+.publication-cover {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 2.15;
+    border-radius: 10px;
+    padding: 7px;
+    background: white;
+    overflow: hidden;
+}
+
+.publication-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    min-height: 0;
+}
+
+.publication-topics {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 12px;
+    padding: 0;
+}
+
+.publication-topics li {
     color: var(--accent-strong);
-    font-size: 0.75rem;
-    font-weight: 750;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: .8rem;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 3px 9px;
+    background: rgba(102, 199, 255, .09);
+}
+
+@media (max-width: 760px) {
+    .publication-item {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
 }
 
 .publication-item h3 {
