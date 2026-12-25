@@ -1,52 +1,52 @@
 /* ============================================
-   Luka Homepage — blue and graphite palette, two-column layout
+   Luka Homepage — warm neutrals with electric blue accents, two-column layout
    Colors and fonts live in the variables below.
    ============================================ */
 
 :root {
-  --luka-bg: #F6F8FB;
+  --luka-bg: #FAF9F7;
   --luka-surface: #FFFFFF;
-  --luka-text: #344155;
-  --luka-heading: #101A29;
-  --luka-secondary: #52647A;
-  --luka-accent: #2768CC;        /* decorative fills: dots, hover backgrounds */
-  --luka-accent-text: #145DBB;   /* text and links: higher contrast */
-  --luka-accent-soft: rgba(39, 104, 204, 0.10);
-  --luka-hairline: rgba(37, 58, 84, 0.11);
-  --luka-border: rgba(39, 104, 204, 0.2);
-  --luka-card-shadow: rgba(39, 104, 204, 0.15);
+  --luka-text: #3D3929;
+  --luka-heading: #2B2819;
+  --luka-secondary: #756E61;
+  --luka-accent: #287BFF;        /* decorative fills: dots, hover backgrounds */
+  --luka-accent-text: #0664E5;   /* text and links: higher contrast */
+  --luka-accent-soft: rgba(39, 120, 255, 0.10);
+  --luka-hairline: rgba(61, 57, 41, 0.11);
+  --luka-border: rgba(39, 120, 255, 0.2);
+  --luka-card-shadow: rgba(39, 120, 255, 0.15);
   --luka-font-serif: "Newsreader", "Songti SC", "Noto Serif SC", Georgia, serif;
   --luka-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --luka-bg: #10141B;
-    --luka-surface: #1A212C;
-    --luka-text: #C8D3E3;
-    --luka-heading: #F2F6FE;
-    --luka-secondary: #9DADC3;
-    --luka-accent: #7BB9FF;
-    --luka-accent-text: #7BB9FF;
-    --luka-accent-soft: rgba(123, 185, 255, 0.12);
+    --luka-bg: #1A1917;
+    --luka-surface: #232220;
+    --luka-text: #D1CEC7;
+    --luka-heading: #ECE9E2;
+    --luka-secondary: #9B9488;
+    --luka-accent: #69C5FF;
+    --luka-accent-text: #69C5FF;
+    --luka-accent-soft: rgba(88, 185, 255, 0.12);
     --luka-hairline: rgba(255, 255, 255, 0.09);
-    --luka-border: rgba(123, 185, 255, 0.25);
+    --luka-border: rgba(88, 185, 255, 0.25);
     --luka-card-shadow: rgba(0, 0, 0, 0.35);
   }
 }
 
 /* Manual toggle */
 [data-theme="dark"] {
-  --luka-bg: #10141B;
-  --luka-surface: #1A212C;
-  --luka-text: #C8D3E3;
-  --luka-heading: #F2F6FE;
-  --luka-secondary: #9DADC3;
-  --luka-accent: #7BB9FF;
-  --luka-accent-text: #7BB9FF;
-  --luka-accent-soft: rgba(123, 185, 255, 0.12);
+  --luka-bg: #1A1917;
+  --luka-surface: #232220;
+  --luka-text: #D1CEC7;
+  --luka-heading: #ECE9E2;
+  --luka-secondary: #9B9488;
+  --luka-accent: #69C5FF;
+  --luka-accent-text: #69C5FF;
+  --luka-accent-soft: rgba(88, 185, 255, 0.12);
   --luka-hairline: rgba(255, 255, 255, 0.09);
-  --luka-border: rgba(123, 185, 255, 0.25);
+  --luka-border: rgba(88, 185, 255, 0.25);
   --luka-card-shadow: rgba(0, 0, 0, 0.35);
 }
 
@@ -297,6 +297,10 @@ body.theme-luka .social-icons a:hover {
   box-shadow: 0 6px 16px var(--luka-card-shadow);
 }
 
+[data-theme="dark"] body.theme-luka .social-icons a:hover {
+  color: var(--luka-bg);
+}
+
 body.theme-luka .social-icons a svg {
   width: 27px;
   height: 27px;
@@ -421,7 +425,7 @@ body.theme-luka .section-body a.btn-cv {
 }
 
 [data-theme="dark"] body.theme-luka .section-body a.btn-cv {
-  color: #10141B;
+  color: var(--luka-bg);
 }
 
 body.theme-luka .section-body a.btn-cv:hover {

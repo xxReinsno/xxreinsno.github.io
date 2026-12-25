@@ -79,17 +79,17 @@ function drawRadar() {
     if (fill) {ctx.fillStyle = fill;ctx.fill();}
     ctx.stroke();
   }
-  for (const level of [20,40,60,80,100]) polygon(Array(n).fill(level),'#3a515a',1);
+  for (const level of [20,40,60,80,100]) polygon(Array(n).fill(level),'#506980',1);
   axes.forEach((label,i) => {
     ctx.beginPath();
-    ctx.strokeStyle = "#3a515a";
+    ctx.strokeStyle = "#506980";
     ctx.moveTo(width/2,height/2);
     ctx.lineTo(...point(i,1));
     ctx.stroke();
     const [x,y] = point(i,1.13);
     ctx.textAlign = Math.abs(x-width/2)<1 ? 'center' : x>width/2 ? 'left' : 'right';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#d6e2e8';
+    ctx.fillStyle = '#ebf5ff';
     ctx.font = '500 '+Math.max(10,Math.min(14,width/34))+'px Segoe UI, sans-serif';
     ctx.fillText(label,x,y,Math.min(x,width-x)* (ctx.textAlign==='center'?1.9:.98));
   });
