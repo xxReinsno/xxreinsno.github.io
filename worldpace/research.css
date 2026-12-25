@@ -20,7 +20,7 @@ h1,h2,h3 {line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
 h1 {font-size:clamp(30px,4vw,51px)}
 h1 span:first-child {color:var(--pink);background:linear-gradient(105deg,#c4a1ff,#ff408e);background-clip:text;-webkit-text-fill-color:transparent}
 .hero {text-align:center;padding:52px 0 26px}
-.publication-links,.switch,nav,.labels,#forcing figcaption,.scale,label {display:flex;align-items:center;justify-content:center;gap:10px}
+.publication-links,.switch,nav,#forcing figcaption,.scale,label {display:flex;align-items:center;justify-content:center;gap:10px}
 .publication-links,.switch,nav {flex-wrap:wrap}
 .publication-links {margin-top:24px}
 .publication-links a,button {font-size:15px;line-height:1.4;font-weight:600;display:inline-block;border:1px solid #594661;background:#251f31;color:#f8ebff;padding:9px 20px;border-radius:30px}
@@ -54,10 +54,14 @@ input {width:100%;margin:10px 0 2px}
 .method-row:first-of-type :is(h3, b, output) {color:var(--guided)}
 #guidance {accent-color:var(--guided)}
 .switch {margin-bottom:24px}
-.labels {gap:0;font-size:16px;margin-bottom:10px}
-.labels>* {flex:1}
-#bowls img {background:#fff;border-radius:9px;padding:8px;cursor:zoom-in}
-#bottle video {aspect-ratio:4}
+.feature-comparison,.horizon-curve {max-width:920px;margin:auto}
+.feature-maps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.feature-maps img {margin-top:10px;border-radius:6px}
+.response-key {display:flex;justify-content:center;align-items:center;gap:9px;margin:16px auto 0;color:var(--muted);font-size:13px}
+.response-key span {width:135px;height:7px;border-radius:6px;background:linear-gradient(90deg,#110f29,#30245b,#713e9b,#d34a8e,#ff9567,#fff0b0)}
+.horizon-curve {margin-top:42px}
+.horizon-curve img {margin:20px auto 0;max-width:835px;cursor:zoom-in}
+#comparisons figcaption {max-width:760px}
 .result-grid canvas {aspect-ratio:1.38}
 .bar {display:grid;grid-template-columns:115px 1fr 48px;gap:10px;align-items:center;margin:15px 0;font-size:15px;font-weight:600}
 .bar span:last-child {text-align:right}
@@ -84,7 +88,7 @@ footer {border-top:1px solid var(--line);padding:24px 0 38px;text-align:center;c
   main>section:not(.hero) {padding:36px 0}
   .method-row,.result-grid,.physical-grid {grid-template-columns:1fr;gap:24px}
   .method-row {margin-top:32px}
-  .labels {font-size:12px}
+  .feature-maps {font-size:13px;gap:5px}
   .switch button,.publication-links a {font-size:14px;padding:8px 15px}
   th,td {padding:10px 4px;font-size:13px}
   .bar {grid-template-columns:100px 1fr 40px}

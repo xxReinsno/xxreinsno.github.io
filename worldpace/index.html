@@ -7,8 +7,8 @@
   <meta name="description" content="WorldPACE improves physical interaction fidelity and long-horizon consistency in action-conditioned world models.">
   <meta property="og:image" content="https://xxreinsno.github.io/worldpace/teaser.png">
   <meta name="citation_arxiv_id" content="2612.40834">
-  <link rel="stylesheet" href="research.css?v=alignment5">
-  <script src="research.js?v=alignment5" defer></script>
+  <link rel="stylesheet" href="research.css?v=fidelity6">
+  <script src="research.js?v=fidelity6" defer></script>
 </head>
 <body class="worldpace">
 <main>
@@ -39,7 +39,7 @@
   <video controls playsinline preload="metadata" src="demo.mp4" aria-label="WorldPACE full research video"></video>
 </figure>
 <nav aria-label="Paper sections">
-  <a href="#method">Method</a><a href="#comparisons">Rollouts</a><a href="#results">WorldArena</a><a href="#physical">Real Robots</a><a href="#utility">Policy Utility</a><a href="#citation">Citation</a>
+  <a href="#method">Method</a><a href="#comparisons">Fidelity</a><a href="#results">WorldArena</a><a href="#physical">Real Robots</a><a href="#utility">Policy Utility</a><a href="#citation">Citation</a>
 </nav>
 <section id="method">
   <h2>WorldPACE Pipeline</h2>
@@ -79,17 +79,21 @@
 </section>
 <section id="comparisons">
   <h2>Long-Horizon Prediction Fidelity</h2>
-  <div class="switch" aria-label="Rollout examples">
-    <button aria-pressed="true">Stack Bowls</button><button aria-pressed="false">Adjust Bottle</button>
-  </div>
-  <figure id="bowls">
-    <a href="media/stack-bowls-figure4.png" target="_blank" aria-label="Enlarge Figure 4"><img src="media/stack-bowls-figure4.png" alt="Recorded execution, Base and WorldPACE predictions for stacking two bowls, with corresponding feature responses."></a>
-    <figcaption>WorldPACE preserves the gripper and bowl geometry as the arm approaches the second bowl. <a href="https://arxiv.org/pdf/2612.40834#page=9">Fig. 4 ↗</a></figcaption>
+  <figure class="feature-comparison">
+    <div class="feature-maps">
+      <div>Ground truth<img src="media/mug-gt.png" alt="DINO feature boundaries in the recorded mug-hanging frame"></div>
+      <div>Base<img src="media/mug-base.png" alt="Dispersed feature responses around the gripper in the Base prediction"></div>
+      <div><b>WorldPACE</b><img src="media/mug-worldpace.png" alt="WorldPACE feature boundaries around the gripper and mug"></div>
+    </div>
+    <div class="response-key">Low <span></span> High</div>
+    <figcaption>Cosmos 3 · Hang a Mug · 3.13 s. Color indicates the difference between adjacent DINO patch features on a shared scale.</figcaption>
   </figure>
-  <figure id="bottle" hidden>
-    <div class="labels"><span>Recorded execution</span><span>Base</span><b>WorldPACE</b></div>
-    <video controls muted playsinline loop preload="metadata" src="media/red.mp4" poster="media/red.jpg" aria-label="Synchronized red bottle rollout"></video>
-    <figcaption>Cosmos 3 · Adjust Bottle · 193 frames at 15 Hz. Both models receive the same initial observations and recorded actions.</figcaption>
+  <figure class="horizon-curve">
+    <h3>Spatial Feature Correspondence</h3>
+    <a href="media/spatial-horizon.png" aria-label="Enlarge spatial feature correspondence curves">
+      <img src="media/spatial-horizon.png" alt="Mean DINO feature similarity through frame 396. WorldPACE decreases from 0.837 to 0.782 and Base from 0.763 to 0.627.">
+    </a>
+    <figcaption>Cosmos 2.5 · 12 evaluation trajectories. Each point averages feature similarity from the first predicted frame through the indicated horizon. <a href="https://arxiv.org/pdf/2612.40834#page=19">Fig. 8 ↗</a></figcaption>
   </figure>
 </section>
 <section id="results">

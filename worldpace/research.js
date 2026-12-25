@@ -36,13 +36,6 @@ function selectGroup(selector, change) {
     change(index);
   });
 }
-const bowls = document.querySelector('#bowls');
-const bottle = document.querySelector('#bottle');
-selectGroup('#comparisons .switch', index => {
-  bowls.hidden = index !== 0;
-  bottle.hidden = index !== 1;
-  if (bottle.hidden) bottle.querySelector('video').pause();
-});
 const canvas = document.querySelector('#results canvas');
 const bars = document.querySelector('.bars');
 let rows;
