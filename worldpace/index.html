@@ -7,8 +7,8 @@
   <meta name="description" content="WorldPACE improves physical interaction fidelity and long-horizon consistency in action-conditioned world models.">
   <meta property="og:image" content="https://xxreinsno.github.io/worldpace/teaser.png">
   <meta name="citation_arxiv_id" content="2612.40834">
-  <link rel="stylesheet" href="research.css?v=paper1">
-  <script src="research.js?v=paper1" defer></script>
+  <link rel="stylesheet" href="research.css?v=interactive3">
+  <script src="research.js?v=interactive3" defer></script>
 </head>
 <body class="worldpace">
 <main>
@@ -20,7 +20,7 @@
           <h1 class="title is-1 publication-title"><span>WorldPACE</span><span class="punctuation">: </span><span class="subtitle">Physically Aligned Post&#8209;Training <br>for Reliable World Modeling</span></h1>
 
           <div class="publication-links">
-            <a href="demo.mp4" data-film>▶ &nbsp;Video</a>
+            <a href="#demo" data-film>▶ &nbsp;Video</a>
             <a href="https://arxiv.org/abs/2612.40834">arXiv</a>
             <a href="https://github.com/xxReinsno/WorldPACE">GitHub</a>
           </div>
@@ -29,74 +29,101 @@
     </div>
   </div>
 </section>
-<section class="hero teaser">
-  <figure>
-    <a href="teaser.png" target="_blank" aria-label="Open full-resolution teaser"><img src="teaser.png" alt="WorldPACE overview of robot interactions, model training and evaluation." fetchpriority="high"></a>
-    <figcaption><b>WorldPACE</b> combines value-guided experience calibration with physically aligned forcing to improve the physical fidelity of long-horizon predictions.</figcaption>
+<figure id="demo">
+  <video controls playsinline preload="metadata" poster="media/cover.jpg" src="demo.mp4" aria-label="WorldPACE full research video"></video>
+</figure>
+<nav aria-label="Paper sections">
+  <a href="#method">Method</a><a href="#comparisons">Rollouts</a><a href="#results">WorldArena</a><a href="#physical">Real Robots</a><a href="#utility">Policy Utility</a>
+</nav>
+<section id="method">
+  <h2>WorldPACE Pipeline</h2>
+  <figure class="pipeline">
+    <a href="media/pipeline.png" target="_blank" aria-label="Enlarge the pipeline diagram"><img src="media/pipeline.png" alt="Value-guided policy sampling produces recorded interactions for self-forcing and spatial and temporal feature alignment."></a>
+    <figcaption>VEC collects physical outcomes under guided actions. PAF uses these observations to supervise predictions conditioned on generated history. <a href="https://arxiv.org/pdf/2612.40834#page=4">Fig. 2 ↗</a></figcaption>
   </figure>
-</section>
-<section class="band" id="method">
-  <h2>WorldPACE Overview</h2>
-  <div class="grid">
-    <article><video muted loop playsinline controls preload="metadata" aria-label="Value-Guided Experience Calibration (VEC)" poster="vec.jpg" src="vec.mp4"></video>
+  <article class="method-row">
+    <div>
       <h3>Value-Guided Experience Calibration (VEC)</h3>
-      <p>A value function guides a frozen policy toward lower-value actions. Executing these actions provides supervision for successful, partial, and failed interactions.</p>
-    </article>
-    <article><video muted loop playsinline controls preload="metadata" aria-label="Physically Aligned Forcing (PAF)" poster="paf.jpg" src="paf.mp4"></video>
+      <p>A frozen policy samples actions under value guidance. Negative guidance weights shift sampling toward lower-value actions, exposing failures that expert demonstrations rarely capture.</p>
+      <label for="guidance">Guidance weight <output id="weight" for="guidance">−0.1</output></label>
+      <input type="range" id="guidance" min="0" max="4" step="1" value="1" aria-valuetext="-0.1">
+      <div class="scale"><span>0 · Unguided</span><span>−0.8 · Stronger guidance</span></div>
+    </div>
+    <div class="vec-experiment">
+    <figure>
+      <canvas id="flow" width="960" height="450" role="img" aria-label="Illustration of action denoising paths under value guidance"></canvas>
+      <figcaption><span class="ref">Reference flow</span> · <b>Guided flow</b> · Schematic</figcaption>
+    </figure>
+    <figure id="hammer">
+      <video controls muted playsinline loop preload="metadata" poster="media/hammer-1.jpg" src="media/hammer-1.mp4" aria-label="Recorded RoboTwin hammer execution at the selected guidance weight"></video>
+      <figcaption>Hammer Strike · RoboTwin<br>Seed 125015 · <b id="outcome">Failure</b></figcaption>
+    </figure>
+    </div>
+  </article>
+  <article class="method-row">
+    <div>
       <h3>Physically Aligned Forcing (PAF)</h3>
-      <p>PAF combines self-conditioned causal prediction with motion-grounded feature alignment. The world model predicts from its own generated history under supervision from recorded observations.</p>
-    </article>
-  </div>
+      <p>The initial observation anchors each rollout. The model conditions on its own predictions and learns to match spatial features and their temporal differences in recorded observations.</p>
+      <button type="button" id="animate">Pause animations</button>
+    </div>
+    <figure id="forcing">
+      <div class="strip-title">Recorded observations</div>
+      <div class="strip" id="truth"></div>
+      <div class="strip-title">Self-conditioned prediction</div>
+      <div class="strip" id="prediction"></div>
+      <figcaption><span>GT anchor</span> <span>Generated history</span> <span>Prediction</span></figcaption>
+    </figure>
+  </article>
 </section>
 <section id="comparisons">
-  <h2>Physical Interaction Fidelity</h2>
-  <div class="switch" aria-label="Video comparison"><button aria-pressed="true">Interaction Outcomes</button><button aria-pressed="false">Grasp Failures</button><button aria-pressed="false">Value-Guided Interaction Steering</button><button aria-pressed="false">Prediction Drift</button><button aria-pressed="false">Self-Conditioned Causal Prediction</button></div>
-  <figure class="player"><video muted loop playsinline controls preload="metadata" aria-label="Physical outcomes from the paper video" poster="execution.jpg" src="execution.mp4"></video>
-    <figcaption>WorldPACE predicts the observed phone lift. The base model predicts that the phone remains on the table.</figcaption>
-  </figure>
-</section>
-<section class="band">
-  <h2>Motion-Grounded Feature Alignment</h2>
-  <div class="grid">
-    <article><video muted loop playsinline controls preload="metadata" aria-label="Spatial features from the final video" poster="spatial.jpg" src="spatial.mp4"></video><h3>Spatial Feature Alignment</h3><p>DINO patch features reveal the correspondence between predicted and recorded gripper and object boundaries.</p></article>
-    <article><video muted loop playsinline controls preload="metadata" aria-label="Temporal features from the final video" poster="motion.jpg" src="motion.mp4"></video><h3>Temporal Feature Alignment</h3><p>Differences between consecutive frame features capture local motion during manipulation.</p></article>
+  <h2>Long-Horizon Prediction Fidelity</h2>
+  <div class="switch" aria-label="Adjust Bottle rollout">
+    <button aria-pressed="true">Red bottle</button><button aria-pressed="false">Green bottle</button>
   </div>
+  <figure>
+    <div class="labels"><span>Recorded execution</span><span>Base</span><b>WorldPACE</b></div>
+    <video controls muted loop playsinline preload="metadata" src="media/red.mp4" poster="media/red.jpg" aria-label="Synchronized recorded execution, base and WorldPACE predictions"></video>
+    <figcaption>Cosmos 3 · Single-task Adjust Bottle · <span id="frames">193</span> frames at 15 Hz. Both models receive the same initial observations and recorded actions.</figcaption>
+  </figure>
 </section>
 <section id="results">
   <h2>World-Model Prediction Fidelity</h2>
   <div class="switch" aria-label="Evaluation split"><button aria-pressed="true">All Trajectories (ALL)</button><button aria-pressed="false">Out-of-Distribution (OOD)</button></div>
-  <figure class="player" id="demo-radar">
-    <video muted loop playsinline controls preload="metadata" poster="worldarena-radar.png" src="worldarena-radar.mp4" aria-label="Radar animation from the final WorldPACE demo"></video>
-    <figcaption>WorldArena 2.0 · Cosmos 3 · All trajectories · WorldPACE = 100% on each axis</figcaption>
-  </figure>
-  <div class="result-grid" id="ood-radar" hidden>
+  <div class="result-grid">
     <div class="summary">
-      <h3>Overall Score (OOD)</h3>
+      <h3>Cosmos 3 · Overall Score</h3>
       <div class="bars"></div>
-      <p>On the OOD split, WorldPACE improves the interaction quality score of Cosmos 3 from 24.0 to 52.8.</p>
+      <p id="gain" aria-live="polite"></p>
     </div>
-    <figure><canvas aria-label="WorldArena OOD radar chart with WorldPACE as the reference" role="img"></canvas>
-      <figcaption>WorldArena 2.0 · Cosmos 3 · OOD trajectories · WorldPACE = 100% on each axis</figcaption>
+    <figure><canvas aria-label="WorldArena radar chart with WorldPACE as the reference" role="img"></canvas>
+      <figcaption>WorldPACE = 100% on each axis</figcaption>
     </figure>
   </div>
 </section>
-<section class="band">
-  <h2>Model-Based Policy Learning</h2>
-  <figure class="player"><video muted loop playsinline controls preload="metadata" aria-label="Stacking, picking apples and Hanoi" poster="robot-tasks.jpg" src="robot-tasks.mp4"></video>
-    <figcaption>Real-robot success rates for policies trained with the base world model (left) and WorldPACE (right).</figcaption>
-  </figure>
-  <div class="stats">
-    <div>Stacking<strong>80% → <b>90%</b></strong></div>
-    <div>Picking Apples<strong>50% → <b>75%</b></strong></div>
-    <div>Hanoi<strong>25% → <b>45%</b></strong></div>
+<section id="physical">
+  <h2>Real-World Manipulation</h2>
+  <div class="physical-grid">
+    <figure><video controls loop muted playsinline preload="metadata" src="media/stacking.mp4" poster="media/stacking.jpg" aria-label="Stacking execution"></video><figcaption>Stacking</figcaption></figure>
+    <figure><video controls loop muted playsinline preload="metadata" src="media/picking.mp4" poster="media/picking.jpg" aria-label="Picking Apples execution"></video><figcaption>Picking Apples</figcaption></figure>
+    <figure><video controls loop muted playsinline preload="metadata" src="media/hanoi.mp4" poster="media/hanoi.jpg" aria-label="Hanoi execution"></video><figcaption>Hanoi</figcaption></figure>
   </div>
 </section>
-
+<section id="utility">
+  <h2>Model-Based Policy Learning</h2>
+  <p>Policy success rates in simulation and real-world manipulation. <a href="https://arxiv.org/pdf/2612.40834#page=7">Table 2 ↗</a></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Task</th><th>π<sub>0.5</sub> SFT</th><th>MBRL with Base</th><th>MBRL with WorldPACE</th></tr></thead>
+      <tbody>
+        <tr><th>Adjust Bottle <small>Simulation</small></th><td>48%</td><td>53%</td><td>64%</td></tr>
+        <tr><th>Stacking</th><td>80%</td><td>80%</td><td>90%</td></tr>
+        <tr><th>Picking Apples</th><td>60%</td><td>50%</td><td>75%</td></tr>
+        <tr><th>Hanoi</th><td>20%</td><td>25%</td><td>45%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 </main>
-<dialog aria-label="Project video">
-  <button aria-label="Close video">×</button>
-  <video controls playsinline preload="none" src="demo.mp4"></video>
-</dialog>
 <footer>Page layout adapted from <a href="https://nerfies.github.io/">Nerfies</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer>
 </body>
 </html>
