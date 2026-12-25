@@ -1,249 +1,242 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Xue Yuquan is a Ph.D. student at Nanyang Technological University researching robotics, artificial intelligence, reinforcement learning, and world models.">
-    <meta name="author" content="Xue Yuquan">
-    <meta name="theme-color" content="#0b1018">
-    <meta property="og:title" content="Xue Yuquan | AI & Robotics">
-    <meta property="og:description" content="Academic homepage of Xue Yuquan, Ph.D. student at Nanyang Technological University.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://xxreinsno.github.io/">
-    <title>Xue Yuquan | AI &amp; Robotics</title>
+  <title>Xue Yuquan | Robotics and AI</title>
 
-    <link rel="icon" href="static/assets/favicon.ico" sizes="any">
-    <link rel="stylesheet" href="static/css/main.css">
-    <script>document.documentElement.classList.add('js');</script>
-    <script src="static/js/scripts.js" defer></script>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xue Yuquan, Ph.D. student at Nanyang Technological University working on world models and robot learning.">
+  <meta name="keywords" content="robot learning, world models, reinforcement learning, robotics, Yuquan Xue">
+
+  <meta property="og:image" content="https://xxreinsno.github.io/static/assets/img/profile.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Xue Yuquan">
+  <meta property="og:description" content="Robot learning and world models at Nanyang Technological University.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="static/assets/favicon.ico" type="image/x-icon">
+
+  <!-- Apply the saved theme before first paint to avoid a light/dark flash -->
+  <script>
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/luka/css/theme-luka.css">
 </head>
-<body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-
-    <header class="site-header" id="site-header">
-        <nav class="site-nav container" aria-label="Primary navigation">
-            <a class="site-brand" href="#home" aria-label="Xue Yuquan, home">
-                <span class="brand-mark" aria-hidden="true">XY</span>
-                <span>Xue Yuquan</span>
-            </a>
-
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="nav-toggle-lines" aria-hidden="true"></span>
-            </button>
-
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#profile">Profile</a></li>
-                <li><a href="#news">News</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#awards">Awards</a></li>
-                <li><a class="nav-cta" href="projects.html">Projects</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main id="main-content">
-        <section class="hero" id="home" aria-labelledby="hero-title">
-            <picture class="hero-backdrop" aria-hidden="true">
-                <source srcset="static/assets/img/background.webp" type="image/webp">
-                <img src="static/assets/img/background.png" width="1584" height="396" alt="" fetchpriority="high">
-            </picture>
-            <div class="hero-shade" aria-hidden="true"></div>
-
-            <div class="hero-layout container">
-                <div class="hero-copy">
-                    <p class="eyebrow">Ph.D. Student · Robotics &amp; AI</p>
-                    <h1 id="hero-title">Xue Yuquan</h1>
-                    <p class="hero-lead">
-                        Xue Yuquan is a Ph.D. student at Nanyang Technological University (NTU), Singapore,
-                        advised by Prof. Ziwei Wang in
-                        <a href="https://pine-lab-ntu.github.io/index.html">PINELab</a>.
-                    </p>
-                    <div class="social-links" aria-label="Contact and social links">
-                        <a class="social-link primary" href="mailto:yuquanxue9@gmail.com">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5Zm9 7 7-5H5l7 5Zm0 2.5L5 9.7V17h14V9.7l-7 4.8Z"/></svg>
-                            Email
-                        </a>
-                        <a class="social-link" href="https://github.com/xxReinsno">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.8 5.4-5.5 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .7Z"/></svg>
-                            GitHub
-                        </a>
-                        <a class="social-link" href="https://www.linkedin.com/in/yuquan-xue-56466a377">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.3 7.8H1.6V22h3.7V7.8ZM3.4 2A2.2 2.2 0 1 0 3.4 6.4 2.2 2.2 0 0 0 3.4 2ZM22.4 13.8c0-4.3-2.3-6.3-5.4-6.3a4.6 4.6 0 0 0-4.2 2.3v-2H9.2V22h3.7v-7c0-1.8.3-3.6 2.6-3.6 2.2 0 2.3 2.1 2.3 3.7V22h3.7l.9-8.2Z"/></svg>
-                            LinkedIn
-                        </a>
-                        <a class="social-link" href="https://arxiv.org/search/?searchtype=author&amp;query=Xue%2C+Y">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.2h8.8L19 7.9v12.9H5.5V3.2Zm8.1 1.6v3.8h3.8l-3.8-3.8ZM8 12h8v-1.5H8V12Zm0 3h8v-1.5H8V15Zm0 3h5.5v-1.5H8V18Z"/></svg>
-                            arXiv
-                        </a>
-                    </div>
-                </div>
-
-                <div class="portrait-wrap">
-                    <picture>
-                        <source srcset="static/assets/img/profile.webp" type="image/webp">
-                        <img class="portrait" src="static/assets/img/profile.PNG" width="480" height="480" alt="Portrait of Xue Yuquan" decoding="async">
-                    </picture>
-                </div>
-            </div>
-        </section>
-
-        <section class="section profile-section" id="profile" aria-labelledby="profile-title">
-            <div class="container">
-                <div class="section-heading">
-                    <h2 id="profile-title">Profile</h2>
-                </div>
-
-                <div class="profile-listing content-card">
-                    <section class="list-block" aria-labelledby="education-title">
-                        <h3 id="education-title">Education</h3>
-                        <ul class="plain-list education-list">
-                            <li><strong>2025—Present:</strong> Ph.D., School of Electrical and Electronic Engineering, Nanyang Technological University</li>
-                            <li><strong>2021—2025:</strong> B.Eng., Elite Program of Mechanical Engineering, Tsinghua University</li>
-                        </ul>
-                    </section>
-
-                    <section class="list-block" aria-labelledby="interests-title">
-                        <h3 id="interests-title">Research Interests</h3>
-                        <ul class="plain-list">
-                            <li>Robotics</li>
-                            <li>Artificial Intelligence</li>
-                            <li>Reinforcement Learning</li>
-                            <li>World Model</li>
-                        </ul>
-                    </section>
-                </div>
-            </div>
-        </section>
-
-        <section class="section news-section" id="news" aria-labelledby="news-title">
-            <div class="container">
-                <div class="section-heading">
-                    <h2 id="news-title">News</h2>
-                </div>
-                <ul class="news-list">
-                    <li>
-                        <time datetime="2026">2026</time>
-                        <span>We submitted two papers to <strong>CVPR 2027</strong>.</span>
-                    </li>
-                    <li>
-                        <time datetime="2026">2026</time>
-                        <span>Our <a href="worldpace/index.html">WorldPACE</a> paper is available on <a href="https://arxiv.org/abs/2612.40834">arXiv</a>.</span>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <section class="section publications-section" id="publications" aria-labelledby="publications-title">
-            <div class="container">
-                <div class="section-heading">
-                    <h2 id="publications-title">Publications</h2>
-                </div>
-
-                <div class="publication-list">
-                    <article class="publication-item">
-                        <a class="publication-cover" href="https://arxiv.org/abs/2612.40834" aria-label="Open WorldPACE on arXiv">
-                            <img src="worldpace/teaser.png" alt="WorldPACE interaction examples and training method" loading="lazy">
-                        </a>
-                        <div class="publication-details">
-                            <h3>WorldPACE: Physically Aligned Post-Training for Reliable World Modeling</h3>
-                            <ul class="publication-topics" aria-label="Research topics"><li>World Model</li><li>Robot Learning</li><li>Physical Alignment</li></ul>
-                            <p class="publication-authors">
-                                <strong>Yuquan Xue</strong>, Chuanrui Zhang, Zhiliang Zhu, Zhirui Fang, Jinwei Liu, Baorui Ma, Ziwei Wang
-                            </p>
-                            <div class="publication-resources">
-                            <a class="text-link" href="https://arxiv.org/abs/2612.40834">View on arXiv</a>
-                            &nbsp; · &nbsp; <a class="text-link" href="worldpace/index.html">View project</a>
-                            &nbsp; · &nbsp; <a class="text-link" href="https://github.com/xxReinsno/WorldPACE">GitHub</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="publication-item">
-                        <a class="publication-cover" href="https://arxiv.org/abs/2607.02431" aria-label="Open WorldSample on arXiv">
-                            <img src="static/assets/img/worldsample-project.webp" alt="WorldSample real and generated robot rollouts" loading="lazy">
-                        </a>
-                        <div class="publication-details">
-                            <h3>WorldSample: Closed-loop Real-robot RL with World Modelling</h3>
-                            <ul class="publication-topics" aria-label="Research topics"><li>Real-world RL</li><li>World Model</li><li>Policy Learning</li></ul>
-                            <p class="publication-authors">
-                                <strong>Yuquan Xue</strong>, Le Xu, Zeyi Liu, Zhenyu Wu, Zhengyi Gu, Xinyang Song, Bofang Jia, Ziwei Wang†
-                            </p>
-                            <div class="publication-resources">
-                            <a class="text-link" href="https://arxiv.org/abs/2607.02431">View on arXiv</a>
-                            &nbsp; · &nbsp; <a class="text-link" href="https://xxreinsno.github.io/worldsample/">View project</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="publication-item">
-                        <a class="publication-cover" href="https://arxiv.org/abs/2510.17640" aria-label="Open RESample on arXiv">
-                            <img src="static/assets/img/resample-pipeline.png" alt="RESample exploratory sampling and policy refinement" loading="lazy">
-                        </a>
-                        <div class="publication-details">
-                            <h3>RESample: A Robust Data Augmentation Framework via Exploratory Sampling for Robotic Manipulation</h3>
-                            <ul class="publication-topics" aria-label="Research topics"><li>VLA Post-Training</li><li>Data Augmentation</li><li>Robot Manipulation</li></ul>
-                            <p class="publication-authors">
-                                <strong>Yuquan Xue</strong>, Guanxing Lu, Zhenyu Wu, Chuanrui Zhang, Bofang Jia, Zhengyi Gu, Yansong Tang, Ziwei Wang*
-                            </p>
-                            <div class="publication-resources">
-                            <a class="text-link" href="https://arxiv.org/abs/2510.17640">View on arXiv</a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="section awards-section" id="awards" aria-labelledby="awards-title">
-            <div class="container">
-                <div class="section-heading">
-                    <h2 id="awards-title">Awards</h2>
-                </div>
-
-                <div class="awards-list content-card">
-                    <section class="award-year" aria-labelledby="awards-2025">
-                        <h3 id="awards-2025">2025</h3>
-                        <ul>
-                            <li>Outstanding Graduation Award, Tsinghua University</li>
-                            <li>Bronze Prize, National Finals of the 8th “Jingdiao Cup” Graduation Design Competition, 2025</li>
-                            <li>Golden Prize, Northern China Regional Finals of the 8th “Jingdiao Cup” Graduation Design Competition, 2025</li>
-                        </ul>
-                    </section>
-                    <section class="award-year" aria-labelledby="awards-2024">
-                        <h3 id="awards-2024">2024</h3>
-                        <ul>
-                            <li>Nancal Corporation Scholarship, Department of Mechanical Engineering, Tsinghua University, 2024</li>
-                        </ul>
-                    </section>
-                    <section class="award-year" aria-labelledby="awards-2023">
-                        <h3 id="awards-2023">2023</h3>
-                        <ul>
-                            <li>Academic Excellence Scholarship, Tsinghua University, 2023</li>
-                            <li>Artistic Work Excellence Scholarship, Tsinghua University, 2023</li>
-                        </ul>
-                    </section>
-                    <section class="award-year" aria-labelledby="awards-earlier">
-                        <h3 id="awards-earlier">2022 and Earlier</h3>
-                        <ul>
-                            <li>Comprehensive Excellence Scholarship, Tsinghua University, 2022</li>
-                            <li>Outstanding Students from Shandong Province, Shandong Provincial Government, 2021</li>
-                        </ul>
-                    </section>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container footer-layout">
-            <p>&copy; Xue Yuquan 2024—2026. All Rights Reserved.</p>
-            <div class="footer-links">
-                <a href="https://github.com/xxReinsno">GitHub</a>
-                <a href="https://github.com/xxReinsno/xxreinsno.github.io/blob/main/LICENSE">License</a>
-            </div>
+<body class="theme-luka" id="home">
+  <nav class="top-nav" aria-label="Main navigation">
+    <div class="nav-container">
+      <div class="nav-left"><a href="#home"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 12 10-8 10 8-10 8Z M4 12h20 M14 4v16"/><g fill="currentColor"><circle cx="4" cy="12" r="2.3"/><circle cx="14" cy="4" r="2.3"/><circle cx="24" cy="12" r="2.3"/><circle cx="14" cy="20" r="2.3"/></g></svg>Home</a></div>
+      <div class="nav-right">
+        <a class="nav-link" href="#news">News</a>
+        <a class="nav-link" href="#publications">Papers</a>
+        <a class="nav-link" href="projects.html">Projects</a>
+        <button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle theme"><i class="fa-moon" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </nav>
+  <div class="wrapper">
+    <header class="sidebar">
+      <div class="profile-card">
+        <span class="image avatar"><img src="static/assets/img/profile.webp" alt="Xue Yuquan" width="200" height="200"></span>
+        <h1 class="site-name">Xue Yuquan</h1>
+        <p class="site-tagline"><span>Ph.D. Student · PINELab</span><span>Nanyang Technological University</span></p>
+        <div class="social-icons">
+          <a href="mailto:yuquanxue9@gmail.com" title="Email" aria-label="Email"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 5h18v14H3V5Zm9 7 7-5H5l7 5Zm0 2.5L5 9.7V17h14V9.7l-7 4.8Z"></path></svg></a>
+          <a href="https://github.com/xxReinsno" title="GitHub" aria-label="GitHub"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 .7a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.8 5.4-5.5 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .7Z"></path></svg></a>
+          <a href="https://www.linkedin.com/in/yuquan-xue-56466a377" title="LinkedIn" aria-label="LinkedIn"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5.3 7.8H1.6V22h3.7V7.8ZM3.4 2A2.2 2.2 0 1 0 3.4 6.4 2.2 2.2 0 0 0 3.4 2ZM22.4 13.8c0-4.3-2.3-6.3-5.4-6.3a4.6 4.6 0 0 0-4.2 2.3v-2H9.2V22h3.7v-7c0-1.8.3-3.6 2.6-3.6 2.2 0 2.3 2.1 2.3 3.7V22h3.7l.9-8.2Z"></path></svg></a>
+          <a href="https://arxiv.org/search/?searchtype=author&amp;query=Xue%2C+Y" title="arXiv" aria-label="arXiv"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5.5 3.2h8.8L19 7.9v12.9H5.5V3.2Zm8.1 1.6v3.8h3.8l-3.8-3.8ZM8 12h8v-1.5H8V12Zm0 3h8v-1.5H8V15Zm0 3h5.5v-1.5H8V18Z"></path></svg></a>
         </div>
+      </div>
+      <nav class="side-nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#news">News</a>
+        <a href="#projects">Projects</a>
+        <a href="#publications">Publications</a>
+        <a href="#awards">Awards</a>
+      </nav>
+    </header>
+    <main class="content">
+      <div class="section" id="about">
+        <span id="profile"></span>
+        <h2 class="section-title">About Me</h2>
+        <div class="section-body">
+          <p>I am <strong>Yuquan Xue</strong>, a Ph.D. student at Nanyang Technological University in Singapore. I work with Prof. Ziwei Wang at <a href="https://pine-lab-ntu.github.io/index.html">PINELab</a>.</p>
+          <p>I study how robots learn from experience. My research explores how world models predict the consequences of a robot’s actions and how generated rollouts can help policies learn from fewer real-world trials.</p>
+          <p class="opportunity-note"><strong>Research interests:</strong> World models, real-world reinforcement learning, and vision-language-action models.</p>
+          <div class="cv-row"><a class="btn-cv" href="#publications">View publications ↓</a><a class="cv-updated" href="projects.html">All projects ↗</a></div>
+        </div>
+      </div>
+      <div class="section" id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="section-body">
+          <div class="exp-list">
+            <div class="experience-item">
+              <span class="institution-logo summary-icon" aria-hidden="true">NTU</span>
+              <div class="experience-content"><p class="exp-title">Nanyang Technological University</p><p class="exp-detail">Ph.D., School of Electrical and Electronic Engineering</p><p class="exp-period">2025 – Present</p></div>
+            </div>
+            <div class="experience-item">
+              <span class="institution-logo summary-icon" aria-hidden="true">THU</span>
+              <div class="experience-content"><p class="exp-title">Tsinghua University</p><p class="exp-detail">B.Eng., Elite Program of Mechanical Engineering</p><p class="exp-period">2021 – 2025</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section" id="news">
+        <h2 class="section-title">News</h2>
+        <ul class="research-news section-body">
+<li>
+<time datetime="2026">2026</time>
+<span>We submitted two papers to <strong>CVPR 2027</strong>.</span>
+</li>
+<li>
+<time datetime="2026">2026</time>
+<span>Our <a href="worldpace/index.html">WorldPACE</a> paper is available on <a href="https://arxiv.org/abs/2612.40834">arXiv</a>.</span>
+</li>
+</ul>
+      </div>
+      <div class="section" id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="section-body project-grid">
+          <article class="project-card">
+            <a href="worldpace/index.html" aria-label="WorldPACE project"><img class="project-preview" src="worldpace/teaser.png" alt="WorldPACE interaction examples and training method"></a>
+            <div class="project-head"><a class="project-title" href="worldpace/index.html">WorldPACE ↗</a></div>
+            <p class="project-desc">Predicting how robot actions change the physical scene over long rollouts.</p>
+          </article>
+          <article class="project-card">
+            <a href="https://xxreinsno.github.io/worldsample/" aria-label="WorldSample project"><img class="project-preview" src="static/assets/img/worldsample-project.webp" alt="WorldSample real and generated robot rollouts"></a>
+            <div class="project-head"><a class="project-title" href="https://xxreinsno.github.io/worldsample/">WorldSample ↗</a></div>
+            <p class="project-desc">Learning a real-robot policy from recorded interactions and world-model rollouts.</p>
+          </article>
+        </div>
+      </div>
+      <div class="section" id="publications">
+        <h2 class="section-title">Publications</h2>
+        <div class="publications">
+          <ol class="bibliography">
+            <li>
+              <a aria-label="Open WorldPACE on arXiv" class="publication-cover" href="https://arxiv.org/abs/2612.40834">
+<img alt="WorldPACE interaction examples and training method" loading="lazy" src="worldpace/teaser.png"/>
+</a>
+              <div class="pub-content">
+                <div class="title">WorldPACE: Physically Aligned Post-Training for Reliable World Modeling</div>
+                <div class="topics">World Model · Robot Learning · Physical Alignment</div>
+                <div class="author"><strong>Yuquan Xue</strong>, Chuanrui Zhang, Zhiliang Zhu, Zhirui Fang, Jinwei Liu, Baorui Ma, Ziwei Wang</div>
+                <div class="links"><a href="https://arxiv.org/abs/2612.40834">arXiv</a> <a href="worldpace/index.html">Project</a> <a href="https://github.com/xxReinsno/WorldPACE">GitHub</a></div>
+              </div>
+            </li>
+            <li>
+              <a aria-label="Open WorldSample on arXiv" class="publication-cover" href="https://arxiv.org/abs/2607.02431">
+<img alt="WorldSample real and generated robot rollouts" loading="lazy" src="static/assets/img/worldsample-project.webp"/>
+</a>
+              <div class="pub-content">
+                <div class="title">WorldSample: Closed-loop Real-robot RL with World Modelling</div>
+                <div class="topics">Real-world RL · World Model · Policy Learning</div>
+                <div class="author"><strong>Yuquan Xue</strong>, Le Xu, Zeyi Liu, Zhenyu Wu, Zhengyi Gu, Xinyang Song, Bofang Jia, Ziwei Wang†</div>
+                <div class="links"><a href="https://arxiv.org/abs/2607.02431">arXiv</a> <a href="https://xxreinsno.github.io/worldsample/">Project</a></div>
+              </div>
+            </li>
+            <li>
+              <a aria-label="Open RESample on arXiv" class="publication-cover" href="https://arxiv.org/abs/2510.17640">
+<img alt="RESample exploratory sampling and policy refinement" loading="lazy" src="static/assets/img/resample-pipeline.png"/>
+</a>
+              <div class="pub-content">
+                <div class="title">RESample: A Robust Data Augmentation Framework via Exploratory Sampling for Robotic Manipulation</div>
+                <div class="topics">VLA Post-Training · Data Augmentation · Robot Manipulation</div>
+                <div class="author"><strong>Yuquan Xue</strong>, Guanxing Lu, Zhenyu Wu, Chuanrui Zhang, Bofang Jia, Zhengyi Gu, Yansong Tang, Ziwei Wang*</div>
+                <div class="links"><a href="https://arxiv.org/abs/2510.17640">arXiv</a></div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+      <div class="section" id="awards">
+        <h2 class="section-title">Awards</h2>
+        <div class="awards-grid">
+          <div class="award-item"><span class="award-icon">2025</span><div class="award-text">Outstanding Graduation Award, Tsinghua University</div></div>
+          <div class="award-item"><span class="award-icon">2025</span><div class="award-text">Bronze Prize, National Finals of the 8th “Jingdiao Cup” Graduation Design Competition</div></div>
+          <div class="award-item"><span class="award-icon">2025</span><div class="award-text">Golden Prize, Northern China Regional Finals of the 8th “Jingdiao Cup” Graduation Design Competition</div></div>
+          <div class="award-item"><span class="award-icon">2024</span><div class="award-text">Nancal Corporation Scholarship, Department of Mechanical Engineering, Tsinghua University</div></div>
+          <div class="award-item"><span class="award-icon">2023</span><div class="award-text">Academic Excellence Scholarship, Tsinghua University</div></div>
+          <div class="award-item"><span class="award-icon">2023</span><div class="award-text">Artistic Work Excellence Scholarship, Tsinghua University</div></div>
+          <div class="award-item"><span class="award-icon">2022</span><div class="award-text">Comprehensive Excellence Scholarship, Tsinghua University</div></div>
+          <div class="award-item"><span class="award-icon">2021</span><div class="award-text">Outstanding Students from Shandong Province, Shandong Provincial Government</div></div>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <p>
+        &copy; 2026 Xue Yuquan. All rights reserved.
+        <br>
+        <span class="template-credit"><a href="https://github.com/wzsyyh/luka-homepage-template">Luka Homepage Template</a> by <a href="https://wzsyyh.github.io/">Yuheng Yang</a></span>
+      </p>
     </footer>
+  </div>
+
+  <script src="static/luka/js/scale.fix.js"></script>
+  <script src="static/luka/js/theme.js"></script>
+  <script>
+    (function() {
+      // Intersection Observer for fade-in animations
+      const sections = document.querySelectorAll('.section');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        sections.forEach(function(el) {
+          observer.observe(el);
+        });
+      } else {
+        sections.forEach(function(el) {
+          el.classList.add('visible');
+        });
+      }
+
+      // Sidebar nav: highlight the section currently being read
+      const navLinks = Array.from(document.querySelectorAll('.side-nav a'));
+      const navTargets = navLinks.map((a) => document.querySelector(a.getAttribute('href')));
+      let ticking = false;
+
+      function updateActiveNav() {
+        ticking = false;
+        let current = 0;
+        navTargets.forEach((el, i) => {
+          if (el && el.getBoundingClientRect().top <= 140) current = i;
+        });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          current = navTargets.length - 1;
+        }
+        navLinks.forEach((a, i) => a.classList.toggle('active', i === current));
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateActiveNav);
+        }
+      }, { passive: true });
+      updateActiveNav();
+    })();
+  </script>
 </body>
 </html>
