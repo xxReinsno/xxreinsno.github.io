@@ -1,6 +1,25 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const demo = document.querySelector('#demo video');
-document.querySelector('[data-film]').onclick = () => demo.play();
+const filmCover = document.querySelector('.film-cover');
+function playFilm() {
+  filmCover.hidden = true;
+  demo.play().catch(() => { demo.controls = true; });
+}
+filmCover.onclick = () => playFilm();
+document.querySelector('[data-film]').onclick = () => playFilm();
+demo.onended = () => { filmCover.hidden = false; };
+document.querySelector('#copy').onclick = async event => {
+  const button = event.currentTarget;
+  const code = document.querySelector('#citation code');
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    button.textContent = 'Copied';
+  } catch {
+    window.getSelection().selectAllChildren(code);
+    button.textContent = 'Text selected';
+  }
+  setTimeout(() => { button.textContent = 'Copy BibTeX'; }, 2200);
+};
 
 const observer = new IntersectionObserver(entries => {
   for (const {target, isIntersecting} of entries) {
@@ -17,13 +36,12 @@ function selectGroup(selector, change) {
     change(index);
   });
 }
+const bowls = document.querySelector('#bowls');
+const bottle = document.querySelector('#bottle');
 selectGroup('#comparisons .switch', index => {
-  const colour = index ? 'green' : 'red';
-  const video = document.querySelector('#comparisons video');
-  video.poster = 'media/' + colour + '.jpg';
-  video.src = 'media/' + colour + '.mp4';
-  document.querySelector('#frames').textContent = index ? 139 : 193;
-  if (!reduced) video.play().catch(() => {});
+  bowls.hidden = index !== 0;
+  bottle.hidden = index !== 1;
+  if (bottle.hidden) bottle.querySelector('video').pause();
 });
 const canvas = document.querySelector('#results canvas');
 const bars = document.querySelector('.bars');
@@ -138,7 +156,7 @@ function drawFlow(time) {
   ctx.fillText('Lower Q', 400, 217);
   for (let i = 0; i < 56; i++) {
     const guided = i % 2 === 0;
-    const color = guided ? '#ff66b3' : '#ad99ff';
+    const color = guided ? '#ff6176' : '#ad99ff';
     const start = 110 + 65 * Math.sin(i * 41);
     const end = 53 + 14 * Math.cos(i * 47) + (guided ? strength * 157 : 0);
     function y(t) {
@@ -158,19 +176,86 @@ function drawFlow(time) {
     }
   }
 }
-const grid = document.querySelector('#forcing');
-for (const strip of grid.querySelectorAll('.strip')) {
-  for (let i = 0; i < 5; i++) strip.append(document.createElement('span'));
+// A schematic of the two feature streams and the spatial / temporal objectives.
+const diagram = document.querySelector('#alignment').getContext('2d');
+diagram.scale(2, 2);
+const strips = ['generated', 'history'].map(name => {
+  const img = new Image();
+  img.src = 'media/' + name + '-strip.jpg';
+  img.onload = () => drawAlignment(elapsed);
+  return img;
+});
+function label(text, x, y, color = '#eadfff') {
+  diagram.fillStyle = color;
+  diagram.font = '600 15px Segoe UI, sans-serif';
+  diagram.textAlign = 'center';
+  diagram.fillText(text, x, y);
 }
-function drawHistory(step) {
-  const frames = grid.querySelectorAll('.strip span');
-  frames.forEach((tile,i) => {
-    const slot = i%5;
-    const frame = slot === 0 ? 0 : slot + step;
-    tile.style.backgroundPosition = (frame/8*100) + '% center';
-  });
+function pulse(x1, y1, x2, y2, phase, color) {
+  diagram.strokeStyle = color + '80';
+  diagram.lineWidth = 1.5;
+  diagram.beginPath();
+  diagram.moveTo(x1, y1);
+  diagram.lineTo(x2, y2);
+  diagram.stroke();
+  diagram.fillStyle = color;
+  diagram.beginPath();
+  diagram.arc(x1+(x2-x1)*phase, y1+(y2-y1)*phase, 3.3, 0, Math.PI*2);
+  diagram.fill();
 }
-let lastStep = -1;
+function drawAlignment(time) {
+  diagram.clearRect(0,0,570,320);
+  const cycle = time / 3400;
+  const phase = cycle % 1;
+  const first = Math.floor(time / 1550) % 6;
+  const violet = '#bf9aff';
+  const teal = '#87ddcf';
+  for (let row = 0; row < 2; row++) {
+    const y = 76 + row * 155;
+    const color = row ? teal : violet;
+    label(row ? 'Recorded observations' : 'Generated context', 97, y-43, color);
+    for (let i=0; i<3; i++) {
+      const image = i === 0 ? strips[1] : strips[row];
+      const frame = i === 0 ? 0 : first + i;
+      if (image.naturalWidth) diagram.drawImage(image, frame*192, 0, 192, 144, 5+63*i, y-24, 60, 45);
+    }
+    pulse(193,y,233,y,phase,color);
+    diagram.fillStyle = row ? '#143536' : '#35254f';
+    diagram.strokeStyle = color;
+    diagram.beginPath();
+    diagram.roundRect(234,y-30,105,60,9);
+    diagram.fill();
+    diagram.stroke();
+    label(row ? 'DINO' : 'Video DiT',286,y-2,color);
+    label(row ? 'Frozen' : 'Causal',286,y+17);
+    pulse(341,y,382,y,phase,color);
+    for (let k=0; k<2; k++) {
+      const left = 385 + 102*k;
+      label(k ? 't + 1' : 't',left+34,y-40);
+      for (let i=0; i<6; i++) {
+        for (let j=0; j<5; j++) {
+          const signal = Math.sin(i*2+j*3+cycle*4+k*2+row*.4);
+          diagram.globalAlpha = .3+.65*(signal+1)/2;
+          diagram.fillStyle = color;
+          diagram.fillRect(left+i*12, y-29+j*12, 10, 10);
+        }
+      }
+      diagram.globalAlpha = 1;
+    }
+    pulse(459,y,483,y,phase,'#e9c9ff');
+  }
+  pulse(420,109,420,197,phase,violet);
+  pulse(522,109,522,197,phase,violet);
+  pulse(100,205,100,103,phase,teal);
+  label('GT anchor', 149, 160, teal);
+  diagram.fillStyle = '#0a1315';
+  diagram.fillRect(370,140,199,26);
+  label('Spatial alignment',471,158,violet);
+  label('Temporal alignment  ΔF',470,296,violet);
+  diagram.strokeStyle=violet;
+  diagram.strokeRect(385+102*Math.floor(phase*2),46,70,60);
+  diagram.strokeRect(385+102*Math.floor(phase*2),201,70,60);
+}
 let animationId;
 let elapsed = 0;
 let last = 0;
@@ -179,11 +264,7 @@ let visible = false;
 const pause = document.querySelector('#animate');
 function render() {
   drawFlow(elapsed);
-  const step = Math.floor(elapsed / 950) % 5;
-  if (step !== lastStep) {
-    drawHistory(step);
-    lastStep = step;
-  }
+  drawAlignment(elapsed);
 }
 function tick(now) {
   if (!running || !visible) return;
@@ -206,7 +287,10 @@ slider.oninput = () => {
   slider.setAttribute('aria-valuetext', weights[index].toFixed(1));
   hammer.poster = 'media/hammer-' + index + '.jpg';
   hammer.src = 'media/hammer-' + index + '.mp4';
-  document.querySelector('#outcome').textContent = [0, 2].includes(index) ? 'Success' : 'Failure';
+  const outcome = document.querySelector('#outcome');
+  const success = index === 0 || index === 2;
+  outcome.textContent = success ? 'Success' : 'Failure';
+  outcome.dataset.success = String(success);
   if (!reduced) hammer.play().catch(() => {});
   document.querySelector('#weight').textContent = weights[slider.value].toFixed(1).replace('-', '−');
   drawFlow(elapsed);
