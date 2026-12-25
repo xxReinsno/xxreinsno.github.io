@@ -55,10 +55,7 @@ input {width:100%;margin:10px 0 2px}
 #guidance {accent-color:var(--guided)}
 .switch {margin-bottom:24px}
 .feature-comparison,.horizon-curve {max-width:920px;margin:auto}
-.feature-maps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.feature-maps img {margin-top:10px;border-radius:6px}
-.response-key {display:flex;justify-content:center;align-items:center;gap:9px;margin:16px auto 0;color:var(--muted);font-size:13px}
-.response-key span {width:135px;height:7px;border-radius:6px;background:linear-gradient(90deg,#110f29,#30245b,#713e9b,#d34a8e,#ff9567,#fff0b0)}
+.feature-comparison img {background:#fff;border-radius:9px;padding:8px;cursor:zoom-in}
 .horizon-curve {margin-top:42px}
 .horizon-curve img {margin:20px auto 0;max-width:835px;cursor:zoom-in}
 #comparisons figcaption {max-width:760px}
@@ -88,7 +85,6 @@ footer {border-top:1px solid var(--line);padding:24px 0 38px;text-align:center;c
   main>section:not(.hero) {padding:36px 0}
   .method-row,.result-grid,.physical-grid {grid-template-columns:1fr;gap:24px}
   .method-row {margin-top:32px}
-  .feature-maps {font-size:13px;gap:5px}
   .switch button,.publication-links a {font-size:14px;padding:8px 15px}
   th,td {padding:10px 4px;font-size:13px}
   .bar {grid-template-columns:100px 1fr 40px}

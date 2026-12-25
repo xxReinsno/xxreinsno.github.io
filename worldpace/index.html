@@ -7,8 +7,8 @@
   <meta name="description" content="WorldPACE improves physical interaction fidelity and long-horizon consistency in action-conditioned world models.">
   <meta property="og:image" content="https://xxreinsno.github.io/worldpace/teaser.png">
   <meta name="citation_arxiv_id" content="2612.40834">
-  <link rel="stylesheet" href="research.css?v=fidelity6">
-  <script src="research.js?v=fidelity6" defer></script>
+  <link rel="stylesheet" href="research.css?v=fidelity7">
+  <script src="research.js?v=fidelity7" defer></script>
 </head>
 <body class="worldpace">
 <main>
@@ -80,13 +80,10 @@
 <section id="comparisons">
   <h2>Long-Horizon Prediction Fidelity</h2>
   <figure class="feature-comparison">
-    <div class="feature-maps">
-      <div>Ground truth<img src="media/mug-gt.png" alt="DINO feature boundaries in the recorded mug-hanging frame"></div>
-      <div>Base<img src="media/mug-base.png" alt="Dispersed feature responses around the gripper in the Base prediction"></div>
-      <div><b>WorldPACE</b><img src="media/mug-worldpace.png" alt="WorldPACE feature boundaries around the gripper and mug"></div>
-    </div>
-    <div class="response-key">Low <span></span> High</div>
-    <figcaption>Cosmos 3 · Hang a Mug · 3.13 s. Color indicates the difference between adjacent DINO patch features on a shared scale.</figcaption>
+    <a href="media/stack-bowls-figure4.png" target="_blank" rel="noopener" aria-label="Enlarge Figure 4">
+      <img src="media/stack-bowls-figure4.png" alt="Figure 4. Recorded execution, Base and WorldPACE predictions for stacking two bowls, with spatial feature responses.">
+    </a>
+    <figcaption><a href="https://arxiv.org/pdf/2612.40834#page=9">Fig. 4</a> · Cosmos 3 · Stack Bowls. WorldPACE preserves the gripper and bowl geometry across the rollout.</figcaption>
   </figure>
   <figure class="horizon-curve">
     <h3>Spatial Feature Correspondence</h3>
