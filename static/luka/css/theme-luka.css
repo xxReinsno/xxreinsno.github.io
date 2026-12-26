@@ -683,6 +683,16 @@ body.theme-luka .section-body .project-desc {
 }
 
 /* --- Publications --- */
+body.theme-luka .author-note {
+  color: var(--luka-secondary);
+  font-size: 14px;
+}
+
+body.theme-luka .publications sup {
+  color: var(--luka-accent-text);
+  font-weight: 600;
+}
+
 body.theme-luka .publications ol.bibliography {
   list-style: none;
   padding: 0;

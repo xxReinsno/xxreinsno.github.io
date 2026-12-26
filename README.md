@@ -66,20 +66,26 @@ python -m http.server 8000
 
 ### 添加论文
 
-搜索 `class="publication-list"`，复制一个完整的 `publication-item`，然后修改年份、标题、作者和链接：
+在 `index.html` 搜索 `id="publications"`，复制 `<ol class="bibliography">` 中的一整个 `<li>`，按年份从新到旧排列。同步更新标题、作者、发表信息和链接。
+
+主页论文列表中的 Ziwei Wang 统一标为通讯作者，姓名后加上标 `†`。列表上方的 “† Corresponding author” 说明全栏共用。
 
 ```html
-<article class="publication-item">
-    <p class="publication-meta">Preprint · 2026</p>
-    <h3>Paper Title</h3>
-    <p class="publication-authors">
-        <strong>Yuquan Xue</strong>, Coauthor One, Coauthor Two
-    </p>
-    <a class="text-link" href="https://arxiv.org/abs/xxxx.xxxxx">View on arXiv</a>
-</article>
+<li>
+    <div class="pub-content">
+        <div class="title">Paper Title</div>
+        <div class="author">
+            <strong>Yuquan Xue</strong>, Coauthor One, Ziwei Wang<sup title="Corresponding author">†</sup>
+        </div>
+        <div class="links">
+            <span class="venue-badge">Preprint 2026</span>
+            <a href="https://arxiv.org/abs/xxxx.xxxxx">Paper</a>
+        </div>
+    </div>
+</li>
 ```
 
-没有公开链接时，可以暂时删除最后的 `<a>`。论文按从新到旧的顺序排列。
+论文公开后再添加对应的 `<a>` 链接。
 
 ### 添加奖项
 
@@ -164,7 +170,7 @@ python -m http.server 8000
 - 顶部导航：`.site-header`、`.nav-links`
 - 首页 Hero：`.hero`、`.hero-layout`
 - 通用卡片：`.content-card`
-- 论文卡片：`.publication-item`
+- 论文列表样式见 `static/luka/css/theme-luka.css` 中的 `.publications ol.bibliography`
 - 项目卡片：`.project-card`
 - 移动端布局：文件末尾的 `@media` 规则
 
