@@ -948,7 +948,7 @@ body.theme-luka .template-credit {
 .nav-left svg {width:24px;color:var(--luka-accent)}
 .exp-list .experience-item + .experience-item {margin-top:22px}
 .research-news {list-style:none;padding:0;margin:0}
-.research-news li {display:grid;grid-template-columns:62px 1fr;gap:12px;padding:6px 0}
+.research-news li {display:grid;grid-template-columns:8ch minmax(0,1fr);gap:12px;padding:6px 0}
 .research-news time {font:500 13px/1.65 var(--luka-font-sans);color:var(--luka-accent-text)}
 .research-news time {padding-top:3px;font-variant-numeric:tabular-nums}
 body.theme-luka .project-grid {grid-template-columns:minmax(0,1fr);gap:24px}
@@ -964,5 +964,5 @@ body.theme-luka .org-mark.THU img {height:110%;top:-5%;left:6%}
 .org-mark.Zhipu {background:#090909}
 .award-icon {color:var(--luka-accent-text);font:600 13px/1.6 var(--luka-font-sans);min-width:39px}
 @media(max-width:600px){
- .research-news li{grid-template-columns:45px 1fr;gap:6px}
+ .research-news li{gap:6px}
 }
